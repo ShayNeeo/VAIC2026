@@ -75,4 +75,13 @@ sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='vaic'" | gr
 DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vaic" \
   .venv/bin/python tools/seed_postgres_enterprise.py
 
+# --- 6. Apply incremental SQL migrations (idempotent, ordered) -------------
+# The credit-request workflow columns live in scripts/migrations/*.sql and are
+# not part of schema.sql; without them the /credit-requests endpoints 500.
+export PGPASSWORD=postgres
+for mig in scripts/migrations/*.sql; do
+  echo "[install] applying migration ${mig}"
+  psql -h localhost -U postgres -d vaic -v ON_ERROR_STOP=1 -f "${mig}"
+done
+
 echo "[install] done."
