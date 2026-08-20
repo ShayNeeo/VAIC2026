@@ -366,7 +366,7 @@ def init_employee_db() -> None:
     )
     cursor.execute(
         """
-        INSERT INTO employees (employee_id, role, organization_unit, permissions, customer_scope)
+        INSERT INTO employee_personas (employee_id, role, organization_unit, permissions, customer_scope)
         VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(employee_id) DO UPDATE SET
             role = excluded.role,

@@ -1,0 +1,13 @@
+{
+  "name": "VAIC2026 SHB Corporate Expert Workspace",
+  "user": "ubuntu",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "backend",
+      "command": "cd /workspace && . .venv/bin/activate && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    }
+  ],
+  "ports": [8000]
+}
